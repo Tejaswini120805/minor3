@@ -3,12 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Travel India</title>
+    <title>Explore Places</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>Welcome to Travel India</h1>
-    <div id="places"></div>
+    <div class="container">
+        <h1 class="text-center mt-5">Explore Places in India</h1>
+        <div class="row mt-4">
+            <div class="col-md-6 offset-md-3">
+                <div class="input-group">
+                    <input type="text" id="search-input" class="form-control" placeholder="Search for a place...">
+                    <div class="input-group-append">
+                        <button id="search-button" class="btn btn-primary">Search</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="place-details" class="mt-5" style="display: none;">
+            <ul class="nav nav-tabs" id="place-tabs" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="overview-tab" data-toggle="tab" href="#overview" role="tab">Overview</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="photos-tab" data-toggle="tab" href="#photos" role="tab">Photos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="map-tab" data-toggle="tab" href="#map-container" role="tab">Map</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="weather-tab" data-toggle="tab" href="#weather" role="tab">Weather</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="reviews-tab" data-toggle="tab" href="#reviews" role="tab">Reviews & Blog</a>
+                </li>
+            </ul>
+            <div class="tab-content" id="place-tabs-content">
+                <div class="tab-pane fade show active" id="overview" role="tabpanel">
+                    <h2 id="place-name"></h2>
+                    <p id="place-description"></p>
+                    <p><strong>Rating:</strong> <span id="place-rating"></span></p>
+                    <p><strong>Timings:</strong> <span id="place-timings"></span></p>
+                    <p><strong>Entry Fee:</strong> <span id="place-entry-fee"></span></p>
+                    <p><strong>Official Website:</strong> <a id="place-website" href="#" target="_blank"></a></p>
+
+                    <h3 class="mt-4">Nearby Attractions</h3>
+                    <ul id="nearby-attractions"></ul>
+
+                    <h3 class="mt-4">Restaurants</h3>
+                    <ul id="restaurants"></ul>
+
+                    <h3 class="mt-4">Hotels</h3>
+                    <ul id="hotels"></ul>
+                </div>
+                <div class="tab-pane fade" id="photos" role="tabpanel">
+                    <div id="image-gallery" class="row"></div>
+                </div>
+                <div class="tab-pane fade" id="map-container" role="tabpanel">
+                    <div id="map" style="height: 400px;"></div>
+                </div>
+                <div class="tab-pane fade" id="weather" role="tabpanel">
+                    <h3 id="weather-location"></h3>
+                    <p id="weather-description"></p>
+                    <p><strong>Temperature:</strong> <span id="weather-temp"></span></p>
+                    <p><strong>Feels Like:</strong> <span id="weather-feels-like"></span></p>
+                </div>
+                <div class="tab-pane fade" id="reviews" role="tabpanel">
+                    <h3>Write a Review</h3>
+                    <form id="review-form">
+                        <div class="form-group">
+                            <label for="author-name">Your Name</label>
+                            <input type="text" class="form-control" id="author-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="review-content">Your Review</label>
+                            <textarea class="form-control" id="review-content" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </form>
+                    <hr>
+                    <h3>Reviews</h3>
+                    <div id="reviews-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>
